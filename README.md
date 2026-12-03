@@ -12,7 +12,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
 | `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
 | `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
+| `templates/scripts/` | Stills, side-by-side sheets, shot merge, frame-by-frame QA, and `final.sh` (chunked 1080p render -> garbled-frame repair -> audio mux -> QA) |
 | `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
 | `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
@@ -26,6 +26,9 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
 
 ## Notes
+
+- Final export defaults to 1080x1920; pass scale `4/3` for 1440x2560. Without a GPU (cloud, SwiftShader) use `COMP=<Composition> templates/scripts/final.sh <outDir> <mix.wav>`: it renders in resumable chunks and re-renders any frame the software renderer garbles.
+- `templates/bridge/Composer.tsx` drives postprocessing directly so frames are never blank inside Remotion's ThreeCanvas.
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
 - Story, characters and voice should always be your own. Use the references for the look, not the content.
 

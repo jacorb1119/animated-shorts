@@ -8,10 +8,13 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
-const browserExecutable = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const chromiumOptions = { gl: "angle" };
+// Browser + WebGL backend: Windows/GPU defaults to Chrome + ANGLE, Linux/cloud (no GPU) to /usr/bin/google-chrome + SwiftShader.
+// Override with BROWSER=<path> and GL=angle|swangle|egl|vulkan. COMP picks the composition (default BridgeShort).
+const WIN = process.platform === "win32";
+const browserExecutable = process.env.BROWSER || (WIN ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : "/usr/bin/google-chrome");
+const chromiumOptions = { gl: process.env.GL || (WIN ? "angle" : "swangle") };
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "BridgeShort", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || "BridgeShort", browserExecutable, chromiumOptions });
 const onBrowserLog = (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}]`, l.text.slice(0, 300)); };
 for (const f of frames.split(",").map(Number)) {
   const t0 = Date.now();
