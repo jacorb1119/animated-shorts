@@ -27,7 +27,7 @@ Claude then follows `SKILL.md`: topic and facts, then script, then voice, then t
 
 ## Notes
 
-- Captions: `python3 templates/scripts/make_captions.py voice/words.json src/videos/<name>/captions.ts` writes 1-2-word sentence-case pops; they burn in by default (`CAPTIONS=0` to switch off).
+- Captions: `python3 templates/scripts/make_captions.py voice/words.json src/videos/<name>/captionData.ts` writes 1-2-word sentence-case pops; they burn in by default (`CAPTIONS=0` to switch off).
 - Quality: `QUALITY=draft` (preview at `--scale 0.5`, ~8 min for 70 s without a GPU), `QUALITY=fast` (~30% quicker final: no MSAA, one lens pass), `QUALITY=final` (default, full look).
 
 - Final export defaults to 1080x1920; pass scale `4/3` for 1440x2560. Without a GPU (cloud, SwiftShader) use `COMP=<Composition> templates/scripts/final.sh <outDir> <mix.wav>`: it renders in resumable chunks and re-renders any frame the software renderer garbles.

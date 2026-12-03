@@ -1,8 +1,8 @@
-# words.json -> captions.ts for the burned-in word-pop captions.
+# words.json -> captionData.ts for the burned-in word-pop captions.
 # Groups 1-2 words (3 when the extra one is a short function word), breaks after punctuation and at pauses,
 # keeps the script's sentence case and punctuation, shows each group from 1 frame before its first word until the
 # next group starts (or 8 frames after its last word when a pause follows).
-# Usage: python3 scripts/make_captions.py <words.json> <out captions.ts> [fps=30]
+# Usage: python3 scripts/make_captions.py <words.json> <out captionData.ts> [fps=30]
 import json, sys
 src, out = sys.argv[1], sys.argv[2]
 fps = float(sys.argv[3]) if len(sys.argv) > 3 else 30.0

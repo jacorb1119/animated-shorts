@@ -20,7 +20,7 @@ import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
 import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
 import { Q, quality } from "./quality";
-import { Captions } from "./Captions";
+import { Captions } from "./WordCaptions";
 
 export const BRIDGE_FRAMES = TOTAL;
 

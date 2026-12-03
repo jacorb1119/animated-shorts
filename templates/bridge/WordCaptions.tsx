@@ -1,10 +1,10 @@
 // Burned-in word-pop captions (default ON; inputProps `{ captions: false }` turns them off): 1-2 words at a time in
 // sentence case, centred at y = 1350 of the 1080 x 1920 frame, ExtraBold white with a 6 px black outline and a soft
-// drop shadow, popping 1.12x -> 1.00x over 3 frames as each group starts. Groups come from captions.ts, which
+// drop shadow, popping 1.12x -> 1.00x over 3 frames as each group starts. Groups come from captionData.ts (not "captions.ts": Windows ignores case and it would clash with a Captions.tsx), which
 // scripts/make_captions.py writes from the voice's words.json.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { CAPTIONS } from "./captions";
+import { CAPTIONS } from "./captionData";
 import { captionsOn } from "./quality";
 
 export const Captions: React.FC = () => {
