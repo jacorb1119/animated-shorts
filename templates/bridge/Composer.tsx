@@ -23,6 +23,12 @@ export const Composer: React.FC<{ items: (Pass | Effect)[]; multisampling?: numb
   }, [gl, scene, camera, items, multisampling]);
   useLayoutEffect(() => { composer.setSize(size.width, size.height); }, [composer, size]);
   useLayoutEffect(() => () => { composer.removeAllPasses(); }, [composer]);
-  useFrame((_, dt) => { gl.autoClear = true; composer.render(dt); }, 1);
+  useFrame((_, dt) => {
+    gl.autoClear = true;
+    // the camera's near/far change per shot (tiny interiors use a close near plane): effects that read depth
+    // (lens blur) must decode it with the CURRENT values, or every distance comes out wrong and nothing is in focus
+    for (const p of composer.passes) if (p instanceof EffectPass) (p.fullscreenMaterial as unknown as { adoptCameraSettings: (c: THREE.Camera) => void }).adoptCameraSettings(camera);
+    composer.render(dt);
+  }, 1);
   return null;
 };
