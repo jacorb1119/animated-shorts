@@ -1,3 +1,4 @@
+import { Q } from "./quality";
 // Our cast as lit flat sprites in the 3D world. Each frame every character asks for a drawing (a key + a draw call);
 // the pool keeps one canvas per distinct drawing, so soldiers marching in step share canvases (7 head shapes x 4
 // outfits). Characters are yaw-only billboards shaded by cardShade() (scene tint, bright floor, side gradient toward
@@ -127,7 +128,8 @@ const vOf = (i: number) => (i * 7 + (i >> 2)) % 4;
 /** head-shape seed: 7 shapes, so marching soldiers in step still share canvases */
 const seedOf = (i: number) => ((i * 5 + 3) % 7) + 1;
 /** drawing resolution by distance: [canvas w, h, scale from the 600 x 1000 design]; sized for the 1440 x 2560 final */
-const tier = (d: number): [number, number, number] =>
+const tier = (d: number): [number, number, number] => { const [w, h, k] = tierFull(d), q = Q().cardK; return [Math.round(w * q), Math.round(h * q), k * q]; };
+const tierFull = (d: number): [number, number, number] =>
   d < 3.2 ? [1350, 2250, 2.25] : d < 6.5 ? [810, 1350, 1.35] : d < 16 ? [360, 600, 0.6] : [180, 300, 0.3]; // sized for the 1080x1920 final (x4/3 for 2K)
 
 // ---------------- light ----------------

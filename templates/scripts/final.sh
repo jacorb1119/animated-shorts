@@ -4,6 +4,8 @@
 # Usage: COMP=<Composition> scripts/final.sh <outDir> <mix.wav> [scale=1 (1080x1920) | 4/3 (1440x2560)] [skipFrames=121 (planned flash)]
 set -euo pipefail
 OUT=${1:?outDir}; WAV=${2:?mix.wav}; SCALE=${3:-1}; SKIP=${4:-121}
+# QUALITY=fast for a quicker final (no MSAA, one lens pass); CAPTIONS=0 to burn no captions
+export QUALITY=${QUALITY:-final}
 export REMOTION_TMP=${REMOTION_TMP:-/root/rtmp}
 cd "$(dirname "$0")/.."
 node scripts/render_chunks.mjs "$OUT/chunks" "$SCALE" 150 2>&1 | grep -e chunk -e "ALL DONE"
